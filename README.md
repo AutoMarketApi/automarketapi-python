@@ -1,7 +1,7 @@
 # AutoMarketAPI Python SDK
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](https://pypi.org/project/automarketapi/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](https://github.com/AutoMarketApi/automarketapi-python)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Official, zero-dependency Python SDK for **[AutoMarketAPI](https://automarketapi.com)** — query **8M+ live verified vehicle listings** across **21 countries & 28 automotive portals** with multi-currency pricing, electric vehicle (EV) specifications, and cross-portal deduplication.
@@ -26,7 +26,7 @@ Official, zero-dependency Python SDK for **[AutoMarketAPI](https://automarketapi
 ## Installation
 
 ```bash
-pip install automarketapi
+pip install git+https://github.com/AutoMarketApi/automarketapi-python.git
 ```
 
 Or install directly from GitHub:
@@ -60,7 +60,7 @@ results = client.germany(
 )
 
 for car in results.get("results", []):
-    print(car["year"], car["make"], car["model"], car["price"], car["currency"])
+    print(car["reg_year"], car["make"], car["model"], car["price_eur"], car["currency"])
 
 # Fetch full vehicle detail (images[], equipment[], sources[], source_urls{})
 if results.get("results"):
@@ -165,18 +165,18 @@ When a vehicle is listed across multiple portals in the same region, `GET /api/v
   "mileage_km": 38500,
   "power_kw": 250,
   "fuel": "plug_in_hybrid",
-  "url": "https://automarketapi.com/vehicles/no_finn_384910221",
+  "url": "https://api.automarketapi.com/api/v1/cars/nd_finn_483295097",
   "sources": [
     "finn_no",
     "bilbasen_dk"
   ],
   "source_urls": {
-    "finn_no": "https://www.finn.no/mobility/item/384910221",
+    "finn_no": "https://www.finn.no/mobility/item/483295097",
     "bilbasen_dk": "https://www.bilbasen.dk/brugt/bil/volvo/xc60/..."
   },
   "images": [
-    "https://cdn.automarketapi.com/images/no_finn_384910221/01.jpg",
-    "https://cdn.automarketapi.com/images/no_finn_384910221/02.jpg"
+    "https://images.finncdn.no/dynamic/1600w/example-01.jpg",
+    "https://images.finncdn.no/dynamic/1600w/example-02.jpg"
   ],
   "equipment": [
     "adaptive_cruise_control",
