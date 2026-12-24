@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automarketapi"
+version = "1.0.0"
+description = "Official Python SDK for AutoMarketAPI — Query 8M+ live verified vehicles across 21 countries & 28 portals with multi-currency pricing, EV specs, and cross-portal deduplication."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "AutoMarketAPI", email = "support@automarketapi.com"},
+]
+keywords = [
+    "automotive-api",
+    "used-cars",
+    "car-valuation",
+    "vehicle-listings",
+    "european-car-market",
+    "car-prices",
+    "ev-data",
+    "rest-api",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://automarketapi.com"
+Documentation = "https://automarketapi.com/docs"
+Repository = "https://github.com/AutoMarketApi/automarketapi-python"
+Issues = "https://github.com/AutoMarketApi/automarketapi-python/issues"
+
+[tool.setuptools.packages.find]
+include = ["automarketapi*"]
