@@ -1,61 +1,27 @@
-"""Compare electric vehicle pricing across Germany (DE), Denmark (DK), and Poland (PL)."""
-
-from __future__ import annotations
-
 import os
-from statistics import median
+import statistics
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from automarketapi import AutoMarketClient
 
+client = AutoMarketClient(api_key=os.environ["AUTOMARKET_API_KEY"])
 
-def fetch_country_ev_stats(
-    client: AutoMarketClient,
-    country: str,
-    make: str,
-    model: str,
-) -> dict[str, float | int]:
-    """Fetch EV listings in EUR for a target country and compute median price."""
-    response = client.europe(
+print("Cross-border EV comparison in EUR for Hyundai Kona Electric (2022-2024):")
+for country in ("DE", "DK", "PL"):
+    res = client.search(
         country=country,
-        make=make,
-        model=model,
-        fuel="electric",
+        make="Hyundai",
+        model="Kona",
+        fuel="Electric",
         min_year=2022,
-        min_battery_kwh=60,
-        currency="EUR",
-        sort="price_asc",
-        limit=60,
+        max_year=2024,
+        limit=30,
     )
-    prices = [
-        float(car["price"])
-        for car in response.get("results", [])
-        if car.get("price") is not None
-    ]
-    if not prices:
-        return {"count": 0, "min_eur": 0.0, "median_eur": 0.0}
-
-    return {
-        "count": len(prices),
-        "min_eur": round(min(prices), 2),
-        "median_eur": round(median(prices), 2),
-    }
-
-
-def main() -> None:
-    client = AutoMarketClient(api_key=os.environ["AUTOMARKET_API_KEY"])
-
-    make = "Tesla"
-    model = "Model Y"
-    markets = ("DE", "DK", "PL")
-
-    print(f"Cross-border EV comparison in EUR for {make} {model} (2022+, >=60 kWh):")
-    for country in markets:
-        stats = fetch_country_ev_stats(client, country, make, model)
-        print(
-            f"  {country}: {stats['count']} listings | "
-            f"min EUR {stats['min_eur']:,.0f} | median EUR {stats['median_eur']:,.0f}"
-        )
-
-
-if __name__ == "__main__":
-    main()
+    cars = res.get("cars", [])
+    prices = [c["price_eur"] for c in cars if c.get("price_eur")]
+    if prices:
+        print(f"  {country}: {len(cars)} sampled | min EUR {min(prices):,} | median EUR {int(statistics.median(prices)):,}")
+    else:
+        print(f"  {country}: 0 listings")
